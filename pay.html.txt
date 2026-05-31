@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Assistant — Subscribe</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+        .logo { font-size: 48px; margin-bottom: 10px; }
+        h1 { font-size: 24px; color: #26a17b; margin-bottom: 8px; }
+        .subtitle { color: #888; margin-bottom: 30px; font-size: 14px; }
+        .price { font-size: 52px; font-weight: bold; color: #fff; margin-bottom: 5px; }
+        .period { color: #888; margin-bottom: 30px; }
+        .features {
+            text-align: left;
+            margin-bottom: 30px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .feature {
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+            font-size: 14px;
+            color: #ccc;
+        }
+        .feature:last-child { border-bottom: none; }
+        .feature span { color: #26a17b; margin-right: 10px; }
+        .section-title {
+            font-size: 13px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .crypto-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .crypto-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .crypto-icon { font-size: 24px; margin-right: 10px; }
+        .crypto-name { font-weight: bold; font-size: 16px; color: #fff; }
+        .crypto-network { font-size: 12px; color: #26a17b; margin-top: 2px; }
+        .wallet-box {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+            color: #26a17b;
+            word-break: break-all;
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+        .copy-btn {
+            background: #26a17b;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #1e8463; }
+        .copy-btn.copied { background: #1a5c45; }
+        .warning {
+            background: #1a1500;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #ffcc00;
+            text-align: left;
+        }
+        .warning strong { display: block; margin-bottom: 5px; }
+        .notify-section {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .notify-section input {
+            width: 100%;
+            background: #222;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .notify-btn {
+            background: #2481cc;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .notify-btn:hover { background: #1a6aad; }
+        .footer { color: #444; font-size: 12px; margin-top: 20px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📈</div>
+        <h1>Trading Assistant Pro</h1>
+        <p class="subtitle">AI-powered trading intelligence on Telegram</p>
+
+        <div class="price">$10</div>
+        <p class="period">per month • paid in USDT</p>
+
+        <div class="features">
+            <div class="feature"><span>✓</span> Unlimited messages per day</div>
+            <div class="feature"><span>✓</span> Web search & live market data</div>
+            <div class="feature"><span>✓</span> Voice message support</div>
+            <div class="feature"><span>✓</span> File & document analysis</div>
+            <div class="feature"><span>✓</span> Works in groups & private chat</div>
+            <div class="feature"><span>✓</span> Conversation memory</div>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Important:</strong>
+            Send exactly <strong>10 USDT</strong> to one of the addresses below. Make sure you select the correct network — sending to the wrong network will result in loss of funds.
+        </div>
+
+        <div class="section-title">💳 Choose Your Network</div>
+
+        <!-- TRON TRC20 -->
+        <div class="crypto-card">
+            <div class="crypto-header">
+                <div class="crypto-icon">🔴</div>
+                <div>
+                    <div class="crypto-name">USDT — TRC20</div>
+                    <div class="crypto-network">Tron Network • Lowest fees</div>
+                </div>
+            </div>
+            <div class="wallet-box" id="tron-addr">TR8MJ3aSiRkhr9aEafbz2CAFYCYxeSSPQD</div>
+            <button class="copy-btn" onclick="copyAddr('tron-addr', this)">📋 Copy TRC20 Address</button>
+        </div>
+
+        <!-- BNB Chain BEP20 -->
+        <div class="crypto-card">
+            <div class="crypto-header">
+                <div class="crypto-icon">🟡</div>
+                <div>
+                    <div class="crypto-name">USDT — BEP20</div>
+                    <div class="crypto-network">BNB Smart Chain Network</div>
+                </div>
+            </div>
+            <div class="wallet-box" id="bnb-addr">0x57287c66d6B6200a110974b1F94c7b5E5b68CdfD</div>
+            <button class="copy-btn" onclick="copyAddr('bnb-addr', this)">📋 Copy BEP20 Address</button>
+        </div>
+
+        <!-- Ethereum ERC20 -->
+        <div class="crypto-card">
+            <div class="crypto-header">
+                <div class="crypto-icon">🔵</div>
+                <div>
+                    <div class="crypto-name">USDT — ERC20</div>
+                    <div class="crypto-network">Ethereum Network • Higher fees</div>
+                </div>
+            </div>
+            <div class="wallet-box" id="eth-addr">0x57287c66d6B6200a110974b1F94c7b5E5b68CdfD</div>
+            <button class="copy-btn" onclick="copyAddr('eth-addr', this)">📋 Copy ERC20 Address</button>
+        </div>
+
+        <!-- After payment -->
+        <div class="notify-section">
+            <div class="section-title">📬 After Payment</div>
+            <p style="color:#888; font-size:13px; margin-bottom:15px;">Enter your Telegram username and click the button to notify the admin. You'll be activated within a few hours.</p>
+            <input type="text" id="tg-username" placeholder="@mahditeimori (e.g. @mahdi)">
+            <input type="text" id="tx-hash" placeholder="Transaction ID / TX Hash">
+            <button class="notify-btn" onclick="notifyPayment()">✉️ Notify Admin on Telegram</button>
+        </div>
+
+        <div class="footer">
+            ⏱ Activation within 24 hours after payment confirmation.<br>
+            ❓ Questions? Contact admin directly on Telegram.
+        </div>
+    </div>
+
+    <script>
+        function copyAddr(id, btn) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text);
+            btn.textContent = '✓ Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = btn.textContent.includes('TRC20') ? '📋 Copy TRC20 Address' :
+                                  btn.textContent.includes('BEP20') ? '📋 Copy BEP20 Address' : '📋 Copy ERC20 Address';
+                btn.classList.remove('copied');
+            }, 2000);
+        }
+
+        function notifyPayment() {
+            const username = document.getElementById('tg-username').value.trim();
+            const txHash = document.getElementById('tx-hash').value.trim();
+            if (!username) { alert('Please enter your Telegram username'); return; }
+            if (!txHash) { alert('Please enter your transaction ID'); return; }
+            const message = `🔔 New Subscription Payment!\n\nUsername: ${username}\nTX Hash: ${txHash}\nAmount: 10 USDT`;
+            window.open(`https://t.me/YOUR_TELEGRAM_USERNAME?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
